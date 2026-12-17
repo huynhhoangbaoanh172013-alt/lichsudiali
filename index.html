@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ÔN TẬP TRẮC NGHIỆM LỊCH SỬ ĐỊA LÍ 8 CHK1</title>
+  <style>
+    :root {
+      --bg-grad-1: #0f2027;
+      --bg-grad-2: #203a43;
+      --bg-grad-3: #2c5364;
+      --history-amber: #d97706;
+      --history-gold: #f59e0b;
+      --geo-teal: #0d9488;
+      --geo-blue: #0284c7;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --green-bg: #dcfce7;
+      --green-border: #16a34a;
+      --green-text: #15803d;
+      --red-bg: #fee2e2;
+      --red-border: #dc2626;
+      --red-text: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1b2a4a 0%, #1e4d5c 50%, #3b2f2f 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: var(--text-main);
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card-bg);
+      border-radius: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .screen {
+      display: none;
+      padding: 32px 28px;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    /* ===== MÀN HÌNH BẮT ĐẦU ===== */
+    .start-screen {
+      text-align: center;
+      padding: 0 0 34px 0;
+    }
+
+    .hero-banner {
+      width: 100%;
+      background: linear-gradient(125deg, #7c2d12 0%, #b45309 38%, #0f766e 68%, #0369a1 100%);
+      padding: 24px 20px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-svg {
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.25));
+    }
+
+    .start-content {
+      padding: 26px 28px 0;
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .subject-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .badge-history {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fcd34d;
+    }
+
+    .badge-geo {
+      background: #ccfbf1;
+      color: #0f766e;
+      border: 1px solid #5eead4;
+    }
+
+    .main-title {
+      font-size: 1.65rem;
+      line-height: 1.35;
+      font-weight: 800;
+      background: linear-gradient(90deg, #b45309, #0f766e, #0369a1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 26px;
+      line-height: 1.5;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(90deg, #d97706, #0d9488);
+      color: #ffffff;
+      border: none;
+      padding: 15px 40px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(13, 148, 136, 0.3);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px rgba(13, 148, 136, 0.38);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    /* ===== MÀN HÌNH LÀM BÀI ===== */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .q-counter {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #0f766e;
+      background: #f0fdfa;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid #99f6e4;
+    }
+
+    .live-score {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #b45309;
+      background: #fffbeb;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid #fde68a;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #d97706, #0d9488);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--text-main);
+      margin-bottom: 22px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #0d9488;
+      background: #f0fdfa;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      line-height: 1.45;
+    }
+
+    .option-label {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .status-icon {
+      flex-shrink: 0;
+      font-size: 1.35rem;
+      font-weight: 900;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Đáp án ĐÚNG - Xanh lá cây */
+    .option-btn.correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+      font-weight: 600;
+    }
+
+    .option-btn.correct .option-label {
+      background: var(--green-border);
+      color: #ffffff;
+    }
+
+    .option-btn.correct .status-icon {
+      display: flex;
+      background: var(--green-border);
+      color: #ffffff;
+    }
+
+    /* Đáp án SAI - Đỏ */
+    .option-btn.wrong {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+      font-weight: 600;
+    }
+
+    .option-btn.wrong .option-label {
+      background: var(--red-border);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong .status-icon {
+      display: flex;
+      background: var(--red-border);
+      color: #ffffff;
+    }
+
+    .feedback-bar {
+      min-height: 28px;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-bar.correct-msg {
+      color: var(--green-text);
+    }
+
+    .feedback-bar.wrong-msg {
+      color: var(--red-text);
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-next {
+      background: #0f766e;
+      color: #ffffff;
+      border: none;
+      padding: 12px 26px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      display: none;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-next.show {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-next:hover {
+      background: #0d9488;
+      transform: translateY(-1px);
+    }
+
+    /* ===== MÀN HÌNH KẾT QUẢ ===== */
+    .result-screen {
+      text-align: center;
+    }
+
+    .score-circle {
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      margin: 8px auto 20px;
+      background: linear-gradient(135deg, #d97706, #0d9488);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 12px 28px rgba(13, 148, 136, 0.28);
+    }
+
+    .score-number {
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .score-label {
+      font-size: 0.9rem;
+      opacity: 0.92;
+      font-weight: 600;
+    }
+
+    .result-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .result-summary {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      padding: 14px;
+      border-radius: 14px;
+      font-weight: 700;
+    }
+
+    .stat-correct {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid #86efac;
+    }
+
+    .stat-wrong {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border: 1px solid #fca5a5;
+    }
+
+    .review-box {
+      text-align: left;
+      max-height: 240px;
+      overflow-y: auto;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+    }
+
+    .review-box h3 {
+      font-size: 0.98rem;
+      margin-bottom: 10px;
+      color: var(--red-text);
+    }
+
+    .review-item {
+      padding: 10px 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .review-item:last-child {
+      border-bottom: none;
+    }
+
+    .review-q {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .review-your {
+      color: var(--red-text);
+    }
+
+    .review-ans {
+      color: var(--green-text);
+      font-weight: 600;
+    }
+
+    @media (max-width: 520px) {
+      .screen {
+        padding: 22px 18px;
+      }
+      .start-content {
+        padding: 22px 18px 0;
+      }
+      .main-title {
+        font-size: 1.35rem;
+      }
+      .question-text {
+        font-size: 1.06rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- MÀN HÌNH 1: BÌA & NÚT BẮT ĐẦU -->
+    <section id="start-screen" class="screen start-screen active">
+      <div class="hero-banner">
+        <!-- Hình minh họa Lịch sử & Địa lí tự phân bố màu sắc -->
+        <svg class="hero-svg" viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hình minh họa Lịch sử và Địa lí">
+          <defs>
+            <linearGradient id="bgCard" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#92400e" />
+              <stop offset="48%" stop-color="#b45309" />
+              <stop offset="52%" stop-color="#0f766e" />
+              <stop offset="100%" stop-color="#0369a1" />
+            </linearGradient>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fde68a" />
+              <stop offset="100%" stop-color="#f59e0b" />
+            </linearGradient>
+            <linearGradient id="earthGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#0284c7" />
+            </linearGradient>
+          </defs>
+
+          <!-- Khung nền chia hòa sắc Lịch sử (Ấm) & Địa lí (Xanh) -->
+          <rect x="6" y="6" width="588" height="218" rx="20" fill="url(#bgCard)" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+
+          <!-- Đường sóng phân tách mềm mại giữa Lịch sử và Địa lí -->
+          <path d="M308,6 C272,70 335,155 292,224 L594,224 L594,6 Z" fill="rgba(2,132,199,0.25)" />
+
+          <!-- BÊN TRÁI: BIỂU TƯỢNG LỊCH SỬ (Mặt trời Trống đồng + Cuộn thư + Cờ chiến thắng) -->
+          <g transform="translate(145, 115)">
+            <!-- Họa tiết mặt trời Trống Đồng -->
+            <circle cx="0" cy="0" r="68" fill="none" stroke="rgba(254,243,199,0.28)" stroke-width="3" stroke-dasharray="6 5" />
+            <circle cx="0" cy="0" r="52" fill="rgba(251,191,36,0.16)" stroke="#fde68a" stroke-width="2" />
+            <!-- Tia mặt trời -->
+            <g stroke="#fde68a" stroke-width="2.2" stroke-linecap="round">
+              <line x1="0" y1="-62" x2="0" y2="-46" />
+              <line x1="0" y1="46" x2="0" y2="62" />
+              <line x1="-62" y1="0" x2="-46" y2="0" />
+              <line x1="46" y1="0" x2="62" y2="0" />
+              <line x1="-44" y1="-44" x2="-33" y2="-33" />
+              <line x1="33" y1="33" x2="44" y2="44" />
+              <line x1="44" y1="-44" x2="33" y2="-33" />
+              <line x1="-33" y1="33" x2="-44" y2="44" />
+            </g>
+            <!-- Cuộn chiếu chỉ / sử sách -->
+            <rect x="-34" y="-26" width="68" height="52" rx="6" fill="#fef3c7" stroke="#92400e" stroke-width="2.5" />
+            <rect x="-40" y="-30" width="80" height="9" rx="4.5" fill="url(#goldGrad)" stroke="#78350f" stroke-width="1.8" />
+            <rect x="-40" y="21" width="80" height="9" rx="4.5" fill="url(#goldGrad)" stroke="#78350f" stroke-width="1.8" />
+            <line x1="-22" y1="-10" x2="22" y2="-10" stroke="#b45309" stroke-width="3" stroke-linecap="round" />
+            <line x1="-22" y1="0" x2="18" y2="0" stroke="#b45309" stroke-width="3" stroke-linecap="round" />
+            <line x1="-22" y1="10" x2="10" y2="10" stroke="#b45309" stroke-width="3" stroke-linecap="round" />
+            <text x="0" y="92" text-anchor="middle" fill="#fef3c7" font-size="13" font-weight="800" letter-spacing="1.5">LỊCH SỬ</text>
+          </g>
+
+          <!-- BÊN PHẢI: BIỂU TƯỢNG ĐỊA LÍ (Quả địa cầu + Núi sông + La bàn) -->
+          <g transform="translate(450, 115)">
+            <!-- Quả địa cầu -->
+            <circle cx="0" cy="-2" r="56" fill="url(#earthGrad)" stroke="#e0f2fe" stroke-width="3" />
+            <!-- Kinh tuyến & vĩ tuyến -->
+            <ellipse cx="0" cy="-2" rx="26" ry="56" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" />
+            <line x1="-56" y1="-2" x2="56" y2="-2" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" />
+            <path d="M-47,-28 Q0,-18 47,-28" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" />
+            <path d="M-47,24 Q0,14 47,24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" />
+            <!-- Mảng lục địa xanh lá -->
+            <path d="M-26,-34 C-10,-42 12,-35 20,-18 C25,-6 10,8 2,16 C-8,26 -24,20 -30,4 C-35,-10 -36,-26 -26,-34 Z" fill="#34d399" opacity="0.9" />
+            <path d="M24,4 C34,2 44,12 40,24 C36,34 22,36 16,28 C12,20 16,8 24,4 Z" fill="#10b981" opacity="0.9" />
+            <!-- Đỉnh núi + Sóng nước ở góc -->
+            <polygon points="-68,48 -42,10 -16,48" fill="#0f766e" stroke="#99f6e4" stroke-width="1.8" />
+            <polygon points="-48,20 -42,10 -36,20" fill="#ffffff" />
+            <!-- La bàn mini -->
+            <g transform="translate(52, -44)">
+              <circle cx="0" cy="0" r="17" fill="#ffffff" stroke="#0f766e" stroke-width="2.5" />
+              <polygon points="0,-12 4,0 0,3 -4,0" fill="#ef4444" />
+              <polygon points="0,12 4,0 0,-3 -4,0" fill="#0284c7" />
+            </g>
+            <text x="0" y="92" text-anchor="middle" fill="#e0f2fe" font-size="13" font-weight="800" letter-spacing="1.5">ĐỊA LÍ</text>
+          </g>
+
+          <!-- Ngôi sao kết nối ở giữa -->
+          <g transform="translate(300, 115)">
+            <circle cx="0" cy="0" r="24" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.65)" stroke-width="2" />
+            <text x="0" y="7" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="900">8</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="start-content">
+        <div class="badge-row">
+          <span class="subject-badge badge-history">Lịch sử 8</span>
+          <span class="subject-badge badge-geo">Địa lí 8</span>
+        </div>
+        <h1 class="main-title">ÔN TẬP TRẮC NGHIỆM LỊCH SỬ ĐỊA LÍ 8 CHK1</h1>
+        <p class="subtitle">
+          Gồm 24 câu hỏi trắc nghiệm. Thứ tự câu hỏi và các phương án sẽ tự động xáo trộn mỗi lần bạn làm bài!
+        </p>
+        <button id="start-btn" class="btn-primary">
+          <span>ẤN BẮT ĐẦU</span>
+          <span>▶</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH 2: CÂU HỎI TỪNG CÂU -->
+    <section id="quiz-screen" class="screen">
+      <div class="quiz-header">
+        <span id="question-counter" class="q-counter">Câu 1 / 24</span>
+        <span id="live-score" class="live-score">Đúng: 0</span>
+      </div>
+
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <h2 id="question-text" class="question-text"></h2>
+
+      <div id="options-list" class="options-list"></div>
+
+      <div id="feedback-bar" class="feedback-bar"></div>
+
+      <div class="quiz-footer">
+        <button id="next-btn" class="btn-next">Câu tiếp theo →</button>
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH 3: KẾT QUẢ & ĐIỂM SỐ -->
+    <section id="result-screen" class="screen result-screen">
+      <div class="score-circle">
+        <div id="final-score" class="score-number">0</div>
+        <div class="score-label">Thang điểm 10</div>
+      </div>
+
+      <h2 id="result-title" class="result-title">Hoàn thành bài ôn tập!</h2>
+      <p id="result-summary" class="result-summary"></p>
+
+      <div class="stats-grid">
+        <div id="stat-correct" class="stat-box stat-correct">✓ Đúng: 0 câu</div>
+        <div id="stat-wrong" class="stat-box stat-wrong">✕ Sai: 0 câu</div>
+      </div>
+
+      <div id="review-box" class="review-box" style="display: none;">
+        <h3>Các câu bạn làm sai (xem lại để nhớ kỹ):</h3>
+        <div id="review-list"></div>
+      </div>
+
+      <button id="restart-btn" class="btn-primary">
+        <span>🔄 Làm lại (Tráo câu hỏi mới)</span>
+      </button>
+    </section>
+  </div>
+
+  <script>
+    // Ngân hàng 24 câu hỏi Lịch sử & Địa lí 8 CHK1
+    const QUESTION_BANK = [
+      {
+        q: "Khởi nghĩa Tây Sơn bùng nổ năm 1771 là do nguyên nhân nào sau đây?",
+        options: [
+          "Mâu thuẫn giữa nhân dân và chính quyền Đàng Trong.",
+          "Mâu thuẫn giữa ba anh em Tây Sơn và chúa Trịnh.",
+          "Nguy cơ xâm lược của quân Xiêm.",
+          "Yêu cầu khai phá vùng đất phía Nam."
+        ],
+        answer: "Mâu thuẫn giữa nhân dân và chính quyền Đàng Trong."
+      },
+      {
+        q: "Đánh thắng quân Xiêm xâm lược có ý nghĩa lịch sử quan trọng thế nào đối với khởi nghĩa Tây Sơn?",
+        options: [
+          "Mở ra một thời kì mới trong lịch sử dân tộc.",
+          "Cuộc khởi nghĩa Tây Sơn trở thành phong trào dân tộc.",
+          "Hoàn thành nhiệm vụ chống giặc ngoại xâm.",
+          "Đánh dấu thắng lợi hoàn toàn của phong trào Tây Sơn."
+        ],
+        answer: "Cuộc khởi nghĩa Tây Sơn trở thành phong trào dân tộc."
+      },
+      {
+        q: "Căn cứ ban đầu của cuộc khởi nghĩa Tây Sơn là ở đâu?",
+        options: [
+          "Tây Sơn thượng đạo.",
+          "Cù Lao Thới Sơn.",
+          "Tây Sơn hạ đạo.",
+          "Phủ Quy Nhơn."
+        ],
+        answer: "Tây Sơn thượng đạo."
+      },
+      {
+        q: "Nội dung nào sau đây không phải là ý nghĩa lịch sử của phong trào Tây Sơn?",
+        options: [
+          "Thể hiện và chứng minh sức mạnh to lớn của quần chúng nhân dân.",
+          "Xóa bỏ ranh giới sông Gianh, đặt cơ sở cho việc thống nhất đất nước.",
+          "Nhờ tài chỉ huy và nghệ thuật quân sự của Nguyễn Huệ (Quang Trung).",
+          "Góp phần bảo vệ nền độc lập và toàn vẹn lãnh thổ của đất nước."
+        ],
+        answer: "Nhờ tài chỉ huy và nghệ thuật quân sự của Nguyễn Huệ (Quang Trung)."
+      },
+      {
+        q: "Những trận đánh quyết định của quân Tây Sơn quét sạch 29 vạn quân Thanh xâm lược vào mùa xuân Kỉ Dậu (1789) diễn ra theo thứ tự như thế nào?",
+        options: [
+          "Hà Hồi – Ngọc Hồi – Đống Đa.",
+          "Đống Đa – Hà Hồi – Ngọc Hồi.",
+          "Đống Đa – Ngọc Hồi – Hà Hồi.",
+          "Ngọc Hồi – Hà Hồi – Đống Đa."
+        ],
+        answer: "Hà Hồi – Ngọc Hồi – Đống Đa."
+      },
+      {
+        q: "Quân Tây Sơn giành được thắng lợi quan trọng nào vào tháng 7 - 1786?",
+        options: [
+          "Lật đổ chính quyền chúa Trịnh.",
+          "Chiếm được thành Phú Xuân.",
+          "Giải phóng toàn bộ Đàng Trong.",
+          "Giải phóng toàn bộ Đàng Ngoài."
+        ],
+        answer: "Lật đổ chính quyền chúa Trịnh."
+      },
+      {
+        q: "Tình hình nông nghiệp Đàng Trong có gì khác với nông nghiệp Đàng Ngoài ở các thế kỉ XVI – XVIII?",
+        options: [
+          "Nông dân bị bần cùng hóa.",
+          "Sa sút nghiêm trọng.",
+          "Có bước phát triển rõ rệt.",
+          "Thiên tai, mất mùa, đói kém."
+        ],
+        answer: "Có bước phát triển rõ rệt."
+      },
+      {
+        q: "Thế kỉ XVI – XVIII, tín ngưỡng truyền thống nào của nhân dân ta được phát huy thể hiện tinh thần đoàn kết, yêu quê hương, đất nước?",
+        options: [
+          "Thờ các vị thần linh.",
+          "Thờ Thành hoàng, thờ cúng tổ tiên, tổ chức lễ hội hằng năm.",
+          "Tổ chức cúng bái linh đình.",
+          "Tín ngưỡng thờ thần Mặt Trời."
+        ],
+        answer: "Thờ Thành hoàng, thờ cúng tổ tiên, tổ chức lễ hội hằng năm."
+      },
+      {
+        q: "Đến đầu thế kỉ XVIII, tình hình nông nghiệp ở Đàng Ngoài có biểu hiện nào sau đây?",
+        options: [
+          "Công cuộc khai hoang, mở rộng diện tích canh tác phát triển.",
+          "Hoạt động đắp đê, làm thủy lợi được đặc biệt chú trọng.",
+          "Nạn vỡ đê, mất mùa chấm dứt.",
+          "Tình trạng ruộng đất bỏ hoang, mất mùa diễn ra ở nhiều nơi, nông nghiệp sa sút."
+        ],
+        answer: "Tình trạng ruộng đất bỏ hoang, mất mùa diễn ra ở nhiều nơi, nông nghiệp sa sút."
+      },
+      {
+        q: "Một trong những chuyển biến lớn về tôn giáo của Đại Việt trong các thế kỉ XVI - XVIII là gì?",
+        options: [
+          "Nho giáo không được đề cao trong giáo dục và khoa cử.",
+          "Năm 1533, Công giáo được truyền bá vào nước ta, đến thế kỉ XVIII được lan truyền trong cả nước.",
+          "Phật giáo và Đạo giáo giữ vai trò chủ đạo trong đời sống.",
+          "Nhiều tín ngưỡng truyền thống ở làng xã bị mai một."
+        ],
+        answer: "Năm 1533, Công giáo được truyền bá vào nước ta, đến thế kỉ XVIII được lan truyền trong cả nước."
+      },
+      {
+        q: "Từ cuối thế kỉ XIX, tình hình sản xuất công nghiệp nước Anh như thế nào?",
+        options: [
+          "Dẫn đầu thế giới.",
+          "Tụt xuống vị trí thứ hai, sau Mỹ.",
+          "Lạc hậu nhất trong các nước tư bản phương Tây.",
+          "Tụt xuống vị trí thứ ba, sau Mỹ và Đức."
+        ],
+        answer: "Tụt xuống vị trí thứ ba, sau Mỹ và Đức."
+      },
+      {
+        q: "Khi chuyển sang giai đoạn đế quốc chủ nghĩa, các nước đế quốc Âu - Mỹ đều xuất hiện đặc điểm nào sau đây?",
+        options: [
+          "Tiến hành cách mạng công nghiệp, cải cách kinh tế, xã hội.",
+          "Tăng cường hoạt động giao lưu văn hóa với các nước châu Á, châu Phi.",
+          "Xuất hiện các tổ chức độc quyền, mở rộng thị trường, xâm chiếm thuộc địa.",
+          "Đẩy mạnh các cuộc phát kiến địa lí, cổ vũ phong trào văn hóa Phục hưng."
+        ],
+        answer: "Xuất hiện các tổ chức độc quyền, mở rộng thị trường, xâm chiếm thuộc địa."
+      },
+      {
+        q: "Tính chất nhiệt đới của khí hậu Việt Nam được thể hiện thông qua yếu tố cán cân bức xạ trung bình là ...",
+        options: [
+          "Từ 20 – 50 kcal/cm²/năm.",
+          "Trên 120 kcal/cm²/năm.",
+          "Từ 70 – 100 kcal/cm²/năm.",
+          "Dưới 70 kcal/cm²/năm."
+        ],
+        answer: "Từ 70 – 100 kcal/cm²/năm."
+      },
+      {
+        q: "Tính chất ẩm của khí hậu nước ta được thể hiện như thế nào?",
+        options: [
+          "Nhiệt độ trung bình năm cao.",
+          "Có hai mùa gió chính hoạt động.",
+          "Nhiệt độ giảm dần từ Nam ra Bắc.",
+          "Lượng mưa lớn, độ ẩm không khí cao."
+        ],
+        answer: "Lượng mưa lớn, độ ẩm không khí cao."
+      },
+      {
+        q: "Gió mùa mùa đông chủ yếu hoạt động vào thời gian nào?",
+        options: [
+          "Tháng 5 đến tháng 10.",
+          "Tháng 11 đến tháng 4 năm sau.",
+          "Hoạt động quanh năm.",
+          "Từ tháng 8 đến tháng 2 năm sau."
+        ],
+        answer: "Tháng 11 đến tháng 4 năm sau."
+      },
+      {
+        q: "Gió mùa đông ở nước ta có đặc điểm nào sau đây?",
+        options: [
+          "Chỉ hoạt động ở miền Bắc.",
+          "Tạo nên một mùa đông lạnh cho miền Bắc.",
+          "Gây mưa cho Nam Bộ và Tây Nguyên.",
+          "Gió chủ yếu thổi theo hướng Tây Nam."
+        ],
+        answer: "Tạo nên một mùa đông lạnh cho miền Bắc."
+      },
+      {
+        q: "Ý nào sau đây không phải là biểu hiện tính chất nhiệt đới của khí hậu nước ta?",
+        options: [
+          "Nhiệt độ trung bình năm tăng dần từ bắc vào nam.",
+          "Nhiệt độ không khí trung bình năm trên cả nước đều dưới 18°C.",
+          "Số giờ nắng đạt từ 1400 - 3000 giờ/năm.",
+          "Cán cân bức xạ từ 70 - 100 kcal/cm²/năm."
+        ],
+        answer: "Nhiệt độ không khí trung bình năm trên cả nước đều dưới 18°C."
+      },
+      {
+        q: "Trong một năm nước ta chịu ảnh hưởng của hai mùa gió chính là...",
+        options: [
+          "gió mùa Đông Nam và gió mùa Đông Bắc.",
+          "gió Tín phong và gió mùa Đông Nam.",
+          "gió mùa đông và gió mùa hạ.",
+          "gió mùa Tây Nam và gió mùa Đông Nam."
+        ],
+        answer: "gió mùa đông và gió mùa hạ."
+      },
+      {
+        q: "Phản ánh nào dưới đây không đúng về sự phân hóa khí hậu nước ta theo chiều Bắc – Nam?",
+        options: [
+          "Sự phân hóa khí hậu theo chiều bắc – nam tuân theo quy luật địa đới.",
+          "Miền khí hậu phía Bắc, có mùa đông lạnh; mùa hạ nóng, ẩm và mưa nhiều.",
+          "Miền khí hậu phía Nam, có nền nhiệt cao, khí hậu phân thành 2 mùa rõ rệt: mùa mưa và khô.",
+          "Sự phân hóa khí hậu theo chiều bắc – nam tuân theo quy luật phi địa đới."
+        ],
+        answer: "Sự phân hóa khí hậu theo chiều bắc – nam tuân theo quy luật phi địa đới."
+      },
+      {
+        q: "Ý nào sau đây không đúng khi nói về miền khí hậu phía Bắc của nước ta?",
+        options: [
+          "Phạm vi từ dãy Bạch Mã trở ra.",
+          "Nhiệt độ không khí trung bình năm trên 20°C.",
+          "Chịu ảnh hưởng mạnh của gió mùa Đông Bắc.",
+          "Mùa hạ khô, nóng, ít mưa."
+        ],
+        answer: "Mùa hạ khô, nóng, ít mưa."
+      },
+      {
+        q: "Chế độ dòng chảy của sông ngòi nước ta là ...",
+        options: [
+          "Mùa lũ kéo dài quanh năm.",
+          "Phân hai mùa rõ rệt: mùa lũ và mùa cạn.",
+          "Không có mùa cạn.",
+          "Phân phối đều trong năm."
+        ],
+        answer: "Phân hai mùa rõ rệt: mùa lũ và mùa cạn."
+      },
+      {
+        q: "Hai hướng chính của sông ở nước ta là...",
+        options: [
+          "đông - tây và vòng cung.",
+          "đông - tây và bắc - nam.",
+          "tây bắc - đông nam và vòng cung.",
+          "đông bắc - tây nam và vòng cung."
+        ],
+        answer: "tây bắc - đông nam và vòng cung."
+      },
+      {
+        q: "Vì sao nước ngầm có vai trò quan trọng đối với đời sống và sản xuất của con người?",
+        options: [
+          "Cung cấp nguồn nước tương đối ổn định cho sinh hoạt và sản xuất, nhất là trong mùa khô.",
+          "Là nguồn cung cấp phù sa chủ yếu cho đồng ruộng.",
+          "Là nguồn cung cấp nước chủ yếu cho hoạt động giao thông đường thủy.",
+          "Có tác dụng ngăn chặn hoàn toàn tình trạng hạn hán và lũ lụt."
+        ],
+        answer: "Cung cấp nguồn nước tương đối ổn định cho sinh hoạt và sản xuất, nhất là trong mùa khô."
+      },
+      {
+        q: "Vai trò quan trọng của nước ngầm đối với sản xuất nông nghiệp là gì?",
+        options: [
+          "Cung cấp nước tưới cho cây trồng, chăn nuôi.",
+          "Phục vụ cho sinh hoạt của người dân.",
+          "Dùng để chữa bệnh.",
+          "Sử dụng nhiều trong ngành công nghiệp chế biến."
+        ],
+        answer: "Cung cấp nước tưới cho cây trồng, chăn nuôi."
+      }
+    ];
+
+    // Thuật toán xáo trộn Fisher-Yates
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Các phần tử DOM
+    const startScreen = document.getElementById("start-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+
+    const startBtn = document.getElementById("start-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const restartBtn = document.getElementById("restart-btn");
+
+    const questionCounter = document.getElementById("question-counter");
+    const liveScoreEl = document.getElementById("live-score");
+    const progressFill = document.getElementById("progress-fill");
+    const questionText = document.getElementById("question-text");
+    const optionsList = document.getElementById("options-list");
+    const feedbackBar = document.getElementById("feedback-bar");
+
+    const finalScoreEl = document.getElementById("final-score");
+    const resultTitle = document.getElementById("result-title");
+    const resultSummary = document.getElementById("result-summary");
+    const statCorrect = document.getElementById("stat-correct");
+    const statWrong = document.getElementById("stat-wrong");
+    const reviewBox = document.getElementById("review-box");
+    const reviewList = document.getElementById("review-list");
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    let quizQuestions = [];
+    let currentIndex = 0;
+    let correctCount = 0;
+    let wrongAnswers = [];
+    let answered = false;
+
+    function showScreen(screen) {
+      [startScreen, quizScreen, resultScreen].forEach(s => s.classList.remove("active"));
+      screen.classList.add("active");
+    }
+
+    function startQuiz() {
+      // Xáo trộn cả thứ tự câu hỏi và thứ tự 4 đáp án
+      quizQuestions = shuffleArray(QUESTION_BANK).map(item => ({
+        q: item.q,
+        options: shuffleArray(item.options),
+        answer: item.answer
+      }));
+
+      currentIndex = 0;
+      correctCount = 0;
+      wrongAnswers = [];
+      showScreen(quizScreen);
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const current = quizQuestions[currentIndex];
+      const total = quizQuestions.length;
+
+      questionCounter.textContent = `Câu ${currentIndex + 1} / ${total}`;
+      liveScoreEl.textContent = `Đúng: ${correctCount}`;
+      progressFill.style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+      questionText.textContent = `Câu ${currentIndex + 1}: ${current.q}`;
+      optionsList.innerHTML = "";
+      feedbackBar.textContent = "";
+      feedbackBar.className = "feedback-bar";
+      nextBtn.classList.remove("show");
+
+      current.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.type = "button";
+
+        const left = document.createElement("div");
+        left.className = "option-left";
+
+        const label = document.createElement("span");
+        label.className = "option-label";
+        label.textContent = LETTERS[idx];
+
+        const text = document.createElement("span");
+        text.textContent = optText;
+
+        const icon = document.createElement("span");
+        icon.className = "status-icon";
+
+        left.appendChild(label);
+        left.appendChild(text);
+        btn.appendChild(left);
+        btn.appendChild(icon);
+
+        btn.addEventListener("click", () => handleSelect(btn, optText, current));
+        optionsList.appendChild(btn);
+      });
+    }
+
+    function handleSelect(selectedBtn, selectedText, current) {
+      if (answered) return;
+      answered = true;
+
+      const allButtons = optionsList.querySelectorAll(".option-btn");
+      allButtons.forEach(b => (b.disabled = true));
+
+      const isCorrect = selectedText === current.answer;
+
+      if (isCorrect) {
+        correctCount++;
+        selectedBtn.classList.add("correct");
+        selectedBtn.querySelector(".status-icon").textContent = "✓";
+        liveScoreEl.textContent = `Đúng: ${correctCount}`;
+        feedbackBar.textContent = "✓ Chính xác!";
+        feedbackBar.classList.add("correct-msg");
+      } else {
+        selectedBtn.classList.add("wrong");
+        selectedBtn.querySelector(".status-icon").textContent = "✕";
+
+        // Đánh dấu thêm đáp án đúng bằng màu xanh lá để dễ ghi nhớ
+        allButtons.forEach((btn, idx) => {
+          if (current.options[idx] === current.answer) {
+            btn.classList.add("correct");
+            btn.querySelector(".status-icon").textContent = "✓";
+          }
+        });
+
+        wrongAnswers.push({
+          q: current.q,
+          selected: selectedText,
+          correct: current.answer
+        });
+
+        feedbackBar.textContent = "✕ Chưa đúng! Đáp án đúng đã được tô xanh.";
+        feedbackBar.classList.add("wrong-msg");
+      }
+
+      nextBtn.textContent =
+        currentIndex === quizQuestions.length - 1 ? "Xem điểm →" : "Câu tiếp theo →";
+      nextBtn.classList.add("show");
+    }
+
+    function showResult() {
+      const total = quizQuestions.length;
+      const wrongCount = total - correctCount;
+      const score10 = ((correctCount / total) * 10).toFixed(2).replace(/\.00$/, "");
+
+      finalScoreEl.textContent = score10;
+      statCorrect.textContent = `✓ Đúng: ${correctCount} câu`;
+      statWrong.textContent = `✕ Sai: ${wrongCount} câu`;
+
+      const percent = Math.round((correctCount / total) * 100);
+      if (percent === 100) {
+        resultTitle.textContent = "Xuất sắc! Điểm tuyệt đối!";
+      } else if (percent >= 80) {
+        resultTitle.textContent = "Làm bài rất tốt!";
+      } else if (percent >= 50) {
+        resultTitle.textContent = "Khá ổn, ôn thêm chút nữa nhé!";
+      } else {
+        resultTitle.textContent = "Cố gắng ôn lại để đạt điểm cao hơn nhé!";
+      }
+
+      resultSummary.textContent = `Bạn đã trả lời đúng ${correctCount}/${total} câu (${percent}%).`;
+
+      if (wrongAnswers.length > 0) {
+        reviewBox.style.display = "block";
+        reviewList.innerHTML = "";
+        wrongAnswers.forEach((item, idx) => {
+          const div = document.createElement("div");
+          div.className = "review-item";
+          div.innerHTML = `
+            <div class="review-q">${idx + 1}. ${item.q}</div>
+            <div class="review-your">✕ Bạn chọn: ${item.selected}</div>
+            <div class="review-ans">✓ Đáp án đúng: ${item.correct}</div>
+          `;
+          reviewList.appendChild(div);
+        });
+      } else {
+        reviewBox.style.display = "none";
+      }
+
+      showScreen(resultScreen);
+    }
+
+    startBtn.addEventListener("click", startQuiz);
+    restartBtn.addEventListener("click", startQuiz);
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < quizQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    });
+  </script>
+</body>
+</html>
